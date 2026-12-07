@@ -9,5 +9,5 @@ A multi-page responsive web project (`index.html`, `specials.html`, `about.html`
 - **Member 3: Aman Yadav (Bookings, Contact, Reviews & Validation):** Book Table (`booking.html`), Contact (`contact.html`), Reviews (`reviews.html`), form validation, ARIA accessibility attributes, and `localStorage` DOM rendering (`js/booking.js`, `css/forms.css`).
 
 ## Shared Git Repository & Submission Notes
-- **Git Repository URL:** https://github.com/PrashantaMoktanTamang/Himalayan_Bites
+- **Git Repository URL:** https://github.com/Prashant-028/Himalayan_Bites
 - **Individual Submissions:** Each member submits their ~1,200-word PDF report and Peer Assessment Form on Blackboard alongside the group ZIP archive.
