@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserve a table at Himalayan Bites London.">
+  <title>Book Table | Himalayan Bites London</title>
+  <link rel="icon" type="image/png" href="images/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="top-info-bar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>24 Charlotte Street, Fitzrovia, London W1T 2NB</span>
+      <span>Open Daily: 12:00 PM – 11:00 PM | Tel: +44 20 7946 0821</span>
+    </div>
+  </div>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-custom" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="brand-lockup brand-font" href="index.html">
+          <img src="images/Logo.png" alt="Himalayan Bites Crest" class="brand-crest-img">
+          <span>Himalayan <span>Bites</span></span>
+        </a>
+        <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="specials.html">Specials</a></li><li class="nav-item"><a class="nav-link" href="about.html">History &amp; Story</a></li><li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="booking.html">Book Table</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li><li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <button type="button" id="theme-toggle-btn" class="btn-theme-toggle" aria-pressed="false">Day Mode</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <p class="section-subtitle justify-content-center">Reservations</p>
+        <h1 class="hero-title">Book a <span>Table</span></h1>
+        <p class="mx-auto mb-0" style="max-width: 640px;">Validated booking form with <code>localStorage</code> persistence and live DOM reservation cards.</p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <div class="booking-form-wrapper">
+              <h2 class="h4 mb-3">Reservation Details</h2>
+
+              <div id="wishlist-banner" class="p-3 mb-3 rounded" style="display:none; border: 1px dashed var(--accent-gold);">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="small">Saved Tasting Wishlist Dishes:</strong>
+                  <button type="button" id="clear-wishlist-btn" class="btn btn-sm btn-outline-secondary">Clear</button>
+                </div>
+                <ul id="wishlist-items-preview" class="small mb-0"></ul>
+              </div>
+
+              <div id="form-status-alert" role="status" aria-live="polite" class="mb-3"></div>
+
+              <form id="reservation-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="guest-name" class="form-label">Full Name *</label>
+                    <input type="text" id="guest-name" class="form-control form-control-dark" placeholder="e.g., Aarav Gurung" required aria-describedby="error-name">
+                    <div id="error-name" class="error-message" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="guest-email" class="form-label">Email Address *</label>
+                    <input type="email" id="guest-email" class="form-control form-control-dark" placeholder="name@example.co.uk" required aria-describedby="error-email">
+                    <div id="error-email" class="error-message" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="guest-phone" class="form-label">UK Phone Number *</label>
+                    <input type="tel" id="guest-phone" class="form-control form-control-dark" placeholder="07700 900077" required aria-describedby="error-phone">
+                    <div id="error-phone" class="error-message" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="guest-count" class="form-label">Guests (1–12) *</label>
+                    <input type="number" id="guest-count" min="1" max="12" value="2" class="form-control form-control-dark" required aria-describedby="error-guests">
+                    <div id="error-guests" class="error-message" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="booking-date" class="form-label">Date *</label>
+                    <input type="date" id="booking-date" class="form-control form-control-dark" required aria-describedby="error-date">
+                    <div id="error-date" class="error-message" aria-live="polite"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="booking-time" class="form-label">Seating Time *</label>
+                    <select id="booking-time" class="form-select form-select-dark" required aria-describedby="error-time">
+                      <option value="">-- Select Time --</option>
+                      <option value="12:30 PM (Lunch)">12:30 PM (Lunch)</option>
+                      <option value="02:00 PM (Afternoon)">02:00 PM (Afternoon)</option>
+                      <option value="05:30 PM (Pre-Theatre)">05:30 PM (Pre-Theatre)</option>
+                      <option value="07:30 PM (Prime Dinner)">07:30 PM (Prime Dinner)</option>
+                      <option value="09:00 PM (Late Supper)">09:00 PM (Late Supper)</option>
+                    </select>
+                    <div id="error-time" class="error-message" aria-live="polite"></div>
+                  </div>
+                  <div class="col-12">
+                    <label for="special-notes" class="form-label">Dietary or Occasion Notes</label>
+                    <textarea id="special-notes" rows="3" class="form-control form-control-dark" placeholder="Allergies, celebrations, or spice preferences..."></textarea>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn-gold-solid w-100">Confirm Table Reservation</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="feature-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 mb-0">Saved Bookings</h2>
+                <button type="button" id="clear-bookings-btn" class="btn btn-sm btn-outline-danger">Clear History</button>
+              </div>
+              <div id="confirmed-bookings-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img src="images/Logo.png" alt="" width="32" height="32" class="brand-crest-img">
+            <h3 class="footer-heading brand-font mb-0">Himalayan <span style="color: var(--accent-gold);">Bites</span></h3>
+          </div>
+          <p class="small mb-0">Authentic Nepali Heritage &amp; Contemporary London Dining in Fitzrovia.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="footer-heading">Explore Pages</h3>
+          <ul class="list-unstyled small mb-0">
+            <li><a href="index.html" class="text-decoration-none" style="color: inherit;">Home</a> &bull; <a href="specials.html" class="text-decoration-none" style="color: inherit;">Specials</a> &bull; <a href="about.html" class="text-decoration-none" style="color: inherit;">History &amp; Story</a></li>
+            <li><a href="menu.html" class="text-decoration-none" style="color: inherit;">Menu</a> &bull; <a href="booking.html" class="text-decoration-none" style="color: inherit;">Book Table</a> &bull; <a href="contact.html" class="text-decoration-none" style="color: inherit;">Contact</a> &bull; <a href="reviews.html" class="text-decoration-none" style="color: inherit;">Reviews</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="footer-heading">Fitzrovia, London</h3>
+          <p class="small mb-1">24 Charlotte Street, London W1T 2NB</p>
+          <p class="small mb-0">Email: hello@himalayanbites.co.uk</p>
+        </div>
+      </div>
+      <hr class="my-4">
+      <p class="text-center small mb-0">&copy; 2026 Himalayan Bites London. Client-Side Development Coursework Two.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
