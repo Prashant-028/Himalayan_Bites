@@ -1,0 +1,45 @@
+.hero-section {
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 0;
+  background:
+    linear-gradient(90deg, rgba(15, 17, 21, 0.92) 0%, rgba(15, 17, 21, 0.72) 55%, rgba(15, 17, 21, 0.45) 100%),
+    url("../images/london-venue.jpg") center/cover no-repeat;
+}
+
+[data-theme="day"] .hero-section {
+  background:
+    linear-gradient(90deg, rgba(250, 247, 240, 0.94) 0%, rgba(250, 247, 240, 0.82) 60%, rgba(250, 247, 240, 0.55) 100%),
+    url("../images/london-venue.jpg") center/cover no-repeat;
+}
+
+.hero-panel {
+  background-color: rgba(22, 25, 32, 0.82);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="day"] .hero-panel {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero-title span {
+  color: var(--accent-gold);
+}
+
+.venue-showcase-banner {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+}
