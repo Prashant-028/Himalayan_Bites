@@ -1,12 +1,8 @@
-/* ==========================================================================
-   Himalayan Bites London — Shared UI, Theme, Carousel, Tabs & Reviews
-   ========================================================================== */
 $(document).ready(function () {
   var THEME_KEY = "hb_london_theme";
   var WISHLIST_KEY = "hb_london_wishlist";
   var REVIEWS_KEY = "hb_london_reviews";
 
-  // 1. Theme Persistence
   function applyTheme(theme) {
     var mode = theme === "day" ? "day" : "night";
     $("html").attr("data-theme", mode);
@@ -24,7 +20,7 @@ $(document).ready(function () {
     applyTheme(current === "night" ? "day" : "night");
   });
 
-  // 2. Tasting Wishlist Persistence
+
   function getWishlist() {
     try {
       return JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
@@ -78,7 +74,6 @@ $(document).ready(function () {
     saveWishlist([]);
   });
 
-  // 3. Top Sales Horizontal Scroll Buttons
   $("#scroll-right-btn").on("click", function () {
     var track = document.getElementById("top-sales-track");
     if (track) track.scrollBy({ left: 320, behavior: "smooth" });
@@ -89,7 +84,6 @@ $(document).ready(function () {
     if (track) track.scrollBy({ left: -320, behavior: "smooth" });
   });
 
-  // 4. Thali Details Toggle (Home)
   $("#toggle-thali-btn").on("click", function () {
     var expanded = $(this).attr("aria-expanded") === "true";
     $("#thali-details").slideToggle(220);
@@ -98,7 +92,6 @@ $(document).ready(function () {
       .text(!expanded ? "Hide Thali Components" : "Reveal Thali Components");
   });
 
-  // 5. History Eras Tabs & Next Era Button (About)
   function activateEra(eraId) {
     $(".era-btn").removeClass("active").attr("aria-selected", "false");
     $('.era-btn[data-era="' + eraId + '"]').addClass("active").attr("aria-selected", "true");
@@ -118,7 +111,6 @@ $(document).ready(function () {
     activateEra(eras[nextIdx]);
   });
 
-  // Step-by-step Heritage Notes Reveal (About)
   var noteStep = 0;
   $("#reveal-next-note-btn").on("click", function () {
     if (noteStep < 3) {
@@ -131,7 +123,6 @@ $(document).ready(function () {
     }
   });
 
-  // 6. Menu Category Filtering (Menu)
   $(".filter-btn").on("click", function () {
     var category = $(this).data("filter");
     $(".filter-btn").removeClass("active");
@@ -145,7 +136,6 @@ $(document).ready(function () {
     }
   });
 
-  // 7. Directions Toggle (Contact)
   $("#toggle-directions-btn").on("click", function () {
     var expanded = $(this).attr("aria-expanded") === "true";
     $("#directions-panel").slideToggle(200);
@@ -154,7 +144,6 @@ $(document).ready(function () {
       .text(!expanded ? "Hide Tube & Map Guide" : "Show Tube & Map Guide");
   });
 
-  // 8. Contact Form Validation
   $("#contact-form").on("submit", function (e) {
     e.preventDefault();
     var valid = true;
@@ -182,9 +171,7 @@ $(document).ready(function () {
       $("#contact-alert").html('<div class="alert alert-success small">Thank you! Your message to our Fitzrovia team has been recorded.</div>');
       this.reset();
     }
-  });
-
-  // 9. Reviews Persistence & Form (Reviews)
+  })
   function getStoredReviews() {
     try {
       return JSON.parse(localStorage.getItem(REVIEWS_KEY) || "[]");

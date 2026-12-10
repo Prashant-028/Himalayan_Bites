@@ -1,0 +1,110 @@
+.top-info-bar {
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar-custom {
+  background-color: rgba(15, 17, 21, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.7rem 0;
+}
+
+[data-theme="day"] .navbar-custom {
+  background-color: rgba(250, 247, 240, 0.96);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.brand-lockup span span {
+  color: var(--accent-gold);
+}
+
+.brand-crest-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.navbar-custom .nav-link {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+  color: var(--accent-gold);
+  background-color: rgba(212, 175, 55, 0.08);
+}
+
+.navbar-toggler-icon {
+  filter: invert(0.8);
+}
+
+[data-theme="day"] .navbar-toggler-icon {
+  filter: none;
+}
+
+.section-padding {
+  padding: 4rem 0;
+}
+
+.section-bg-alt {
+  background-color: var(--bg-secondary);
+}
+
+.section-subtitle {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading span {
+  color: var(--accent-gold);
+}
+
+.page-banner {
+  padding: 3.5rem 0 2.75rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-footer {
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+  padding: 3rem 0 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-heading {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
